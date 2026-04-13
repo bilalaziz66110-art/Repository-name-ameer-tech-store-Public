@@ -1,4 +1,13 @@
-const Database = require('better-sqlite3');
+const sqlite3 = require('sqlite3').verbose();
+const db = new sqlite3.Database('./database.sqlite');
+
+function initializeDatabase() {
+  db.serialize(() => {
+    console.log('✅ Database initialized');
+  });
+}
+
+module.exports = { db, initializeDatabase };
 const bcrypt = require('bcryptjs');
 const path = require('path');
 const fs = require('fs');
